@@ -1,9 +1,11 @@
 import React, { useState } from "react";
 import PageChiffa from "./compasant/PageChiffa";
+import MedicamentListe from "./compasant/medicamentliste";
 
 function App() {
   // State pour gérer l'affichage
   const [showPageChiffa, setShowPageChiffa] = useState(false);
+  const [showMedicamentListe, setShowMedicamentListe] = useState(false);
 
   return (
     <>
@@ -11,6 +13,7 @@ function App() {
       <nav
         style={{
           height: "60px",
+          width:"100%",
           backgroundColor: "#1e293b",
           color: "white",
           display: "flex",
@@ -18,18 +21,44 @@ function App() {
           padding: "0 20px",
           fontSize: "20px",
           fontWeight: "bold",
+          gap: "10px",
         }}
       >
-        <div>
-          {/* Bouton qui active l'affichage */}
-          <button onClick={() => setShowPageChiffa(true)}>
-            carte Chiffa
-          </button>
-        </div>
+        {/* Boutons de navigation */}
+        <button
+          onClick={() => { setShowPageChiffa(true); setShowMedicamentListe(false); }}
+          style={{
+            padding: "8px 16px",
+            backgroundColor: "#1a73e8",
+            color: "white",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer",
+          }}
+        >
+          Carte Chiffa
+        </button>
+
+        <button
+          onClick={() => { setShowMedicamentListe(true); setShowPageChiffa(false); }}
+          style={{
+            padding: "8px 16px",
+            backgroundColor: "#1a73e8",
+            color: "white",
+            border: "none",
+            borderRadius: "5px",
+            cursor: "pointer",
+          }}
+        >
+          Liste des Médocs
+        </button>
       </nav>
 
-      {/* Affichage conditionnel de PageChiffa */}
-      {showPageChiffa && <PageChiffa />}
+      {/* Conteneur principal */}
+      <div style={{ padding: "20px", minHeight: "calc(100vh - 60px)" }}>
+        {showPageChiffa && <PageChiffa />}
+        {showMedicamentListe && <MedicamentListe />}
+      </div>
     </>
   );
 }
