@@ -26,7 +26,7 @@ function PageOne() {
   if (loading)
     return (
       <div style={{ textAlign: "center", paddingTop: "50px", color: "#555" }}>
-        Loading Page One...
+        Loading cartes chiffa ...
       </div>
     );
 

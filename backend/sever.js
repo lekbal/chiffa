@@ -1,6 +1,7 @@
 import express from "express";
 import dns from "dns";
 import CarteRoute from "./src/routers/CarteRoutes.js";
+import ProduitRoute from "./src/routers/ProduitRoutes.js";
 
 // Forcer les DNS
 dns.setServers(["8.8.8.8", "8.8.4.4"]);
@@ -21,6 +22,7 @@ app.use(
   })
 );
 app.use("/carte",CarteRoute);
+app.use("/produits",ProduitRoute);
 
 
 
