@@ -2,34 +2,46 @@ import express from "express";
 import dns from "dns";
 import CarteRoute from "./src/routers/CarteRoutes.js";
 import ProduitRoute from "./src/routers/ProduitRoutes.js";
-
-// Forcer les DNS
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
-
-
-
 import { db } from "./src/config/db.js";
 import dotenv from "dotenv";
-import cors from "cors"
+import cors from "cors";
+import auth from "./src/routers/auth.js"
+import cookieParser from "cookie-parser";
 
-dotenv.config()
+dotenv.config();
+
+// ✅ DNS (optionnel)
+dns.setServers(['1.1.1.1']); 
+
 const app = express();
+
+app.use(cookieParser());
+
+
+// ✅ Middleware
 app.use(express.json());
+
+// ✅ CORS config
 app.use(
   cors({
-    origin: "http://localhost:5173", // allow your frontend origin
+    origin: "http://localhost:5173",
     methods: ["GET", "POST", "PUT", "DELETE"],
+    
   })
 );
-app.use("/carte",CarteRoute);
-app.use("/produits",ProduitRoute);
 
+// ✅ Routes
+app.use("/carte", CarteRoute);
+app.use("/produits", ProduitRoute);
+app.use("/auth", auth);
 
-
-
-
-db().then(()=>{
-app.listen(3000, (req,res) => {
-  console.log("this is earth ,roger");
-});
-});
+// ✅ Lancer serveur après DB
+db()
+  .then(() => {
+    app.listen(3000, () => {
+      console.log("🚀 Server running on http://localhost:3000");
+    });
+  })
+  .catch((err) => {
+    console.error("❌ DB connection failed:", err);
+  });

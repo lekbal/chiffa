@@ -1,21 +1,28 @@
 import express from "express";
-import{getallcartes,
-        createCarte,
-        updateCarte,
-        searcheCarte
+import {
+  getallcartes,
+  createCarte,
+  updateCarte,
+  searcheCarte
+} from "../controllers/CartesController.js";
 
-} from "../controllers/CartesController.js"
+//import  verifyToken  from "../middlerware/auth.js";
 
-const router=express.Router();
-/*la liste dans le crud */
-router.get("/",getallcartes);
+const router = express.Router();
 
-/*chercher une note */
+// 🔒 protéger toutes les routes
+//router.use(verifyToken);
+
+/* la liste dans le crud */
+router.get("/", getallcartes);
+
+/* chercher une note */
 router.get("/search", searcheCarte);
-/*creation dans le crud */
-router.post("/",createCarte);
-/*update dans le crud */
-router.put("/update/:id",updateCarte);
 
+/* création dans le crud */
+router.post("/", createCarte);
+
+/* update dans le crud */
+router.put("/update/:id", updateCarte);
 
 export default router;

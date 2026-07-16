@@ -1,5 +1,14 @@
 {
   "dependencies": {
+    "cookie-parser": "^1.4.7",
     "react-router-dom": "^7.13.1"
+  },
+  "scripts": {
+    "backend": "cd backend && node server.js",
+    "frontend": "cd frontend && npm run dev",
+    "start": "concurrently \"npm run backend\" \"npm run frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
   }
 }

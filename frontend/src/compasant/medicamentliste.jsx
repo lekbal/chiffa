@@ -8,10 +8,14 @@ function MedicamentListe() {
 
   useEffect(() => {
     const fetchemedoc = async () => {
+
       try {
-        const res = await axios.get("http://localhost:3000/produits/");
-        const produitsarray = Array.isArray(res.data[0]) ? res.data[0] : res.data;
-        setCartes(produitsarray);
+     const res = await axios.get("http://localhost:3000/produits/");
+const produitsarray = Array.isArray(res.data[0]) ? res.data[0] : res.data;
+
+const produitsTypeVrai = produitsarray.filter((produit) => produit.type === true);
+
+setCartes(produitsTypeVrai);
       } catch (err) {
         console.error("Error fetching medoc:", err);
         setError(err);
@@ -23,9 +27,7 @@ function MedicamentListe() {
     fetchemedoc();
   }, []);
 
-  const handleCommander = (produit) => {
-    console.log("Commander:", produit);
-  };
+  
 
   if (loading)
     return (
@@ -54,10 +56,12 @@ function MedicamentListe() {
         borderRadius: "8px",
       }}
     >
+    
       {produits.length > 0 ? (
+        
         produits.map((produit) => (
           <div
-            key={produit.nom}
+            key={produit._id}
             style={{
               padding: "15px",
               borderRadius: "8px",
@@ -108,21 +112,26 @@ function MedicamentListe() {
               Note : {produit.note}
             </h4>
 
-            <button
-              onClick={() => handleCommander(produit)}
-              style={{
-                marginTop: "10px",
-                padding: "8px 16px",
-                backgroundColor: "#1a73e8",
-                color: "white",
-                border: "none",
-                borderRadius: "5px",
-                cursor: "pointer",
-                fontSize: "14px",
-              }}
-            >
-              Commander
-            </button>
+           {!produit.etat && (
+  <button
+    onClick={() => handleCommander(produit)
+      
+
+    }
+    style={{
+      marginTop: "10px",
+      padding: "8px 16px",
+      backgroundColor: "#1a73e8",
+      color: "white",
+      border: "none",
+      borderRadius: "5px",
+      cursor: "pointer",
+      fontSize: "14px",
+    }}
+  >
+    Commander
+  </button>
+)}
           </div>
         ))
       ) : (
